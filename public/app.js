@@ -117,7 +117,14 @@
   let state = null;
   let joinedOnce = false;
 
-  function send(event, data = {}) {
+  // Só manda ações depois que o servidor reconheceu quem é este jogador.
+  let markReady;
+  let ready = new Promise((r) => { markReady = r; });
+  const resetReady = () => { ready = new Promise((r) => { markReady = r; }); };
+
+  async function send(event, data = {}) {
+    const ok = await Promise.race([ready.then(() => true), new Promise((r) => setTimeout(() => r(false), 10000))]);
+    if (!ok) { aviso('Sem conexão com o servidor. Tentando de novo…'); return false; }
     return new Promise((resolve) => {
       socket.timeout(8000).emit(event, data, (err, res) => {
         if (err) { aviso('Sem resposta do servidor. Verifique a conexão.'); return resolve(false); }
@@ -131,6 +138,7 @@
     $('#conexao').hidden = true;
     socket.emit('ola', { id: myId, name: myName() }, (res) => {
       if (!res || !res.ok) return;
+      markReady();
       if (!res.room) {
         state = null;
         render();
@@ -143,7 +151,7 @@
       }
     });
   });
-  socket.on('disconnect', () => { $('#conexao').hidden = false; });
+  socket.on('disconnect', () => { $('#conexao').hidden = false; resetReady(); });
   socket.on('substituido', () => {
     aviso('Você abriu a mesa em outra aba ou aparelho.', 6000);
   });
