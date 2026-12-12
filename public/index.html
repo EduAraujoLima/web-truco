@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#8E1C15">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Truco mineiro on-line com os amigos, direto do celular.">
+  <title>Truco Mineiro</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="conexao" class="conexao" hidden>Reconectando…</div>
+
+  <!-- Início -->
+  <main id="tela-inicio" class="tela inicio">
+    <div class="leque" aria-hidden="true"></div>
+    <h1 class="titulo">Truco<span>mineiro</span></h1>
+    <p class="sub">Zap, copas, espadilha e pica-fumo. Chama a turma e bora pra mesa.</p>
+
+    <form id="form-nome" class="bloco" autocomplete="off">
+      <label for="nome">Seu nome na mesa</label>
+      <input id="nome" name="nome" maxlength="16" placeholder="Ex.: Tião" enterkeyhint="done" required>
+    </form>
+
+    <div class="bloco">
+      <div class="duas">
+        <button class="btn btn-ouro" data-criar="4">Criar mesa de 4<small>2 contra 2</small></button>
+        <button class="btn btn-ouro" data-criar="2">Criar mesa de 2<small>mano a mano</small></button>
+      </div>
+    </div>
+
+    <form id="form-entrar" class="bloco entrar" autocomplete="off">
+      <label for="codigo">Tem o código de uma mesa?</label>
+      <div class="linha">
+        <input id="codigo" maxlength="4" placeholder="ABCD" autocapitalize="characters" inputmode="text" enterkeyhint="go">
+        <button class="btn btn-azul" type="submit">Entrar</button>
+      </div>
+    </form>
+
+    <button class="link" id="ver-regras" type="button">Como se joga o truco mineiro</button>
+  </main>
+
+  <!-- Sala de espera -->
+  <main id="tela-sala" class="tela sala" hidden>
+    <header class="sala-topo">
+      <button class="voltar" id="sair-sala" type="button" aria-label="Sair da mesa">‹ Sair</button>
+      <div class="codigo-box">
+        <span>Código da mesa</span>
+        <strong id="sala-codigo">----</strong>
+      </div>
+      <button class="btn btn-azul pequeno" id="compartilhar" type="button">Convidar</button>
+    </header>
+
+    <section class="mesa-espera" id="lugares"></section>
+
+    <p class="dica" id="sala-dica"></p>
+    <div class="sala-acoes">
+      <button class="btn btn-ouro grande" id="iniciar" type="button">Começar partida</button>
+    </div>
+  </main>
+
+  <!-- Jogo -->
+  <main id="tela-jogo" class="tela jogo" hidden>
+    <header class="placar">
+      <div class="time nos">
+        <span class="time-nome">Nós</span>
+        <div class="palitos" id="pal-nos"></div>
+        <strong id="pts-nos">0</strong>
+      </div>
+      <div class="vale" id="vale">
+        <span id="vale-rotulo">Vale</span>
+        <strong id="vale-valor">2</strong>
+      </div>
+      <div class="time eles">
+        <strong id="pts-eles">0</strong>
+        <div class="palitos" id="pal-eles"></div>
+        <span class="time-nome">Eles</span>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu">⋯</button>
+    </header>
+
+    <section class="mesa" id="mesa">
+      <div class="assento" data-rel="2"></div>
+      <div class="assento" data-rel="3"></div>
+      <div class="assento" data-rel="1"></div>
+      <div class="centro" id="centro"></div>
+      <div class="vazas" id="vazas" aria-label="Vazas da mão"></div>
+      <div class="faixa" id="faixa" hidden></div>
+    </section>
+
+    <section class="eu">
+      <div class="acoes">
+        <button class="btn btn-truco" id="btn-truco" type="button" hidden>Truco!</button>
+        <label class="encoberta" id="lbl-encoberta" hidden>
+          <input type="checkbox" id="chk-encoberta"> <span>Encoberta</span>
+        </label>
+        <div class="status" id="status"></div>
+        <button class="chat-btn" id="chat-btn" type="button" aria-label="Conversar">💬</button>
+      </div>
+      <div class="timer" id="timer"><i></i></div>
+      <div class="minha-mao" id="minha-mao"></div>
+      <div class="meu-nome" id="meu-nome"></div>
+    </section>
+  </main>
+
+  <!-- Folhas (bottom sheets) -->
+  <div class="veu" id="veu" hidden></div>
+
+  <section class="folha" id="folha-resposta" hidden aria-live="assertive">
+    <h2 id="resp-titulo">Truco!</h2>
+    <p id="resp-texto"></p>
+    <div class="resp-cartas" id="resp-cartas"></div>
+    <div class="resp-botoes">
+      <button class="btn btn-ouro" id="resp-aceitar" type="button">Desce!</button>
+      <button class="btn btn-azul" id="resp-aumentar" type="button">Seis!</button>
+      <button class="btn btn-fraco" id="resp-correr" type="button">Corro</button>
+    </div>
+  </section>
+
+  <section class="folha" id="folha-dez" hidden>
+    <h2>Mão de dez</h2>
+    <p id="dez-texto">Vocês decidem: jogar valendo 4 ou correr e dar 2 pontos pra eles.</p>
+    <div class="dez-maos">
+      <div><span>Suas cartas</span><div class="mini-mao" id="dez-minhas"></div></div>
+      <div id="dez-parceiro-box"><span>Cartas do parceiro</span><div class="mini-mao" id="dez-parceiro"></div></div>
+    </div>
+    <div class="resp-botoes">
+      <button class="btn btn-ouro" id="dez-jogar" type="button">Jogar valendo 4</button>
+      <button class="btn btn-fraco" id="dez-correr" type="button">Correr</button>
+    </div>
+  </section>
+
+  <section class="folha" id="folha-chat" hidden>
+    <h2>Conversa da mesa</h2>
+    <div class="frases" id="frases"></div>
+    <ol class="chat-log" id="chat-log"></ol>
+    <form class="linha" id="form-chat" autocomplete="off">
+      <input id="chat-texto" maxlength="120" placeholder="Escreva algo pra mesa" enterkeyhint="send">
+      <button class="btn btn-azul" type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <section class="folha" id="folha-menu" hidden>
+    <h2>Mesa <span id="menu-codigo"></span></h2>
+    <div class="menu-lista">
+      <button class="btn btn-azul" id="menu-convidar" type="button">Convidar alguém pra assistir</button>
+      <button class="btn btn-azul" id="menu-som" type="button">Som: ligado</button>
+      <button class="btn btn-azul" id="menu-regras" type="button">Regras</button>
+      <button class="btn btn-fraco" id="menu-sair" type="button">Sair da mesa</button>
+    </div>
+  </section>
+
+  <section class="folha alta" id="folha-regras" hidden>
+    <h2>Truco mineiro</h2>
+    <div class="regras">
+      <p>Baralho sem 8, 9 e 10. Cada um recebe 3 cartas e quem ganhar duas vazas leva a mão. A partida vai até 12 pontos.</p>
+      <h3>Manilhas fixas, da maior pra menor</h3>
+      <div class="mini-mao" id="regras-manilhas"></div>
+      <p>Depois vêm 3, 2, A, K, J, Q, 7, 6, 5, 4.</p>
+      <h3>Quanto vale</h3>
+      <p>Mão normal vale 2. Na sua vez você pode pedir <b>truco</b> (4). A outra dupla aceita, corre ou aumenta: <b>seis</b> (6), <b>nove</b> (10) e <b>doze</b> (12). Quem corre entrega o valor que estava valendo antes do pedido. Só pode aumentar de novo a dupla que aceitou.</p>
+      <h3>Empate (cangou)</h3>
+      <p>Se uma vaza empata, ganha a mão quem venceu a primeira vaza que não empatou. Se as três empatarem, ninguém marca.</p>
+      <h3>Mão de dez</h3>
+      <p>Quando só uma dupla tem 10 pontos, ela vê as cartas do parceiro e decide: joga valendo 4 ou corre e dá 2 pros adversários. Não tem truco.</p>
+      <h3>Mão de ferro</h3>
+      <p>Com as duas duplas em 10, todo mundo joga no escuro, sem ver as próprias cartas. Quem levar a mão ganha a partida.</p>
+      <h3>Encoberta</h3>
+      <p>Da segunda vaza em diante você pode jogar uma carta virada pra baixo. Ela não ganha de ninguém, mas esconde o jogo.</p>
+    </div>
+    <button class="btn btn-ouro" id="fechar-regras" type="button">Entendi</button>
+  </section>
+
+  <section class="fim" id="fim" hidden>
+    <div class="fim-caixa">
+      <h2 id="fim-titulo">Vocês ganharam!</h2>
+      <p id="fim-placar"></p>
+      <div class="resp-botoes" id="fim-host">
+        <button class="btn btn-ouro" id="fim-revanche" type="button">Jogar de novo</button>
+        <button class="btn btn-azul" id="fim-sala" type="button">Voltar pra sala</button>
+      </div>
+      <p class="dica" id="fim-espera">Esperando quem criou a mesa começar outra.</p>
+      <button class="link" id="fim-sair" type="button">Sair da mesa</button>
+    </div>
+  </section>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

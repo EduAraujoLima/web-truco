@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#B3271D"/>
+  <g transform="rotate(-12 256 256)">
+    <rect x="146" y="96" width="220" height="320" rx="22" fill="#FBF6EA"/>
+    <text x="176" y="170" font-family="Georgia, serif" font-weight="bold" font-size="72" fill="#231B16">4</text>
+    <text x="256" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="170" fill="#231B16">&#9827;</text>
+    <rect x="196" y="352" width="120" height="34" rx="17" fill="#231B16"/>
+    <text x="256" y="377" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="24" fill="#F2B33D">ZAP</text>
+  </g>
+</svg>

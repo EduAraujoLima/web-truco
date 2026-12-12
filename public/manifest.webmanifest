@@ -1,0 +1,14 @@
+{
+  "name": "Truco Mineiro",
+  "short_name": "Truco",
+  "description": "Truco mineiro on-line com os amigos.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#B3271D",
+  "theme_color": "#8E1C15",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
