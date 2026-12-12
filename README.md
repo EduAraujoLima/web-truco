@@ -1,6 +1,8 @@
 # Truco Mineiro on-line
 
-Truco mineiro multijogador em tempo real, feito para jogar no celular. Crie uma mesa, mande o código (ou o link) pra turma e jogue 2 contra 2 ou mano a mano. Lugares vazios podem ser completados com bots.
+Truco mineiro multijogador em tempo real, feito para jogar no celular.
+
+**Jogue agora:** https://web-truco-production.up.railway.app Crie uma mesa, mande o código (ou o link) pra turma e jogue 2 contra 2 ou mano a mano. Lugares vazios podem ser completados com bots.
 
 ## Como rodar
 
@@ -12,7 +14,9 @@ npm test           # regras, bots e salas
 
 A porta pode ser trocada com a variável `PORT`. Precisa de Node 18 ou mais novo.
 
-Para jogar com amigos de fora da sua rede, publique em qualquer serviço que rode Node com WebSocket (Railway, Render, Fly.io, uma VPS). Há um `Dockerfile` pronto:
+A versão pública roda no Railway (projeto `truco-mineiro`, serviço `web-truco`), construída a partir do `Dockerfile`, com `PORT=3000` e healthcheck em `/healthz`. As mesas ficam na memória do servidor, então um novo deploy encerra as partidas em andamento.
+
+Para publicar em outro lugar, qualquer serviço que rode Node com WebSocket serve (Render, Fly.io, uma VPS):
 
 ```bash
 docker build -t truco .
