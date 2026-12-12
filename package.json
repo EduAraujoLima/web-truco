@@ -1,0 +1,29 @@
+{
+  "name": "web-truco",
+  "version": "1.0.0",
+  "description": "Truco mineiro on-line multijogador, feito para celular",
+  "main": "server.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EduAraujoLima/web-truco.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EduAraujoLima/web-truco/issues"
+  },
+  "homepage": "https://github.com/EduAraujoLima/web-truco#readme",
+  "dependencies": {
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
